@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FiGithub, FiMail, FiGlobe } from "react-icons/fi";
-import { FaXTwitter, FaLinkedin } from "react-icons/fa6";
+import { FaLinkedin } from "react-icons/fa6";
 import { IconType } from "react-icons";
 
 interface socialLinksType {
@@ -19,12 +19,6 @@ export function Footer(): JSX.Element {
       icon: FiGithub,
       link: "https://github.com/S-YED",
       className: "dark:text-neutral-300 text-neutral-800 ",
-    },
-    {
-      name: "twitter",
-      icon: FaXTwitter,
-      link: "https://x.com/skm_ahmed1",
-      className: "dark:text-neutral-300 text-neutral-800",
     },
     {
       name: "linkedin",
