@@ -3,12 +3,11 @@ import { Metadata } from "next"; // Metadata type for Next.js dynamic metadata
 import {
   getBlogPostData,
   getBlogPostMetadata,
-} from "@/app/utils/getBlogData"; // Utility functions to fetch blog post data
+} from "@/app/utils/getBlogData"; // Utility functions to fetch blog data
 import { formatDate } from "@/app/utils/dateFormatter"; // Utility function to format the date
 import Markdown from "markdown-to-jsx"; // Markdown component to render blog content as JSX
 import Image from "next/image"; // Next.js Image component for optimized image rendering
 import { FaWhatsapp } from "react-icons/fa"; // Importing icons from react-icons for social sharing
-import { FaXTwitter } from "react-icons/fa6";
 import { IoMailOpenOutline } from "react-icons/io5";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { FaFacebookF } from "react-icons/fa6";
@@ -58,7 +57,7 @@ export async function generateMetadata({
       title: `${blogData.title} - Notes`, // OpenGraph title
       description: blogData.description, // OpenGraph description
       url: `${process.env.SITE_URL}/work/notes/${params.slug}`, // Dynamic URL for the blog post
-      images: [ogImageURL], // Dynamic image for OpenGraph
+      images: [ogImageURL], // Dynamic image for the blog post
       type: "article", // OpenGraph type
       siteName: `syedkm.com`, // Site name for OpenGraph
       locale: "en_US", // Locale for OpenGraph
@@ -67,17 +66,16 @@ export async function generateMetadata({
       card: "summary_large_image", // Twitter card type
       title: blogData.title, // Twitter title
       description: blogData.description, // Twitter description
-      images: [ogImageURL], // Dynamic image for Twitter
-      creator: "@skm_ahmed1", // Twitter handle of the creator
+      images: [ogImageURL], // Twitter image
       site: `${process.env.SITE_URL}/work/notes/${params.slug}`,
     },
   };
 }
 
-// Blog page component that renders the blog post content and sharing links
+// Blog page component that renders the blog content and sharing links
 export default function BlogsPage({ params }: BlogPageProps): JSX.Element {
   const pageURL = process.env.SITE_URL + `/work/notes/${params.slug}`; // Construct page URL for sharing
-  const blogData = getBlogPostData("blogs", params.slug); // Fetch blog post data
+  const blogData = getBlogPostData("blogs", params.slug); // Fetch blog data based on slug
 
   // Calculate the total number of words and reading time
   const totalWords = blogData.content.split(/\s+/).filter((element) => {
@@ -158,7 +156,7 @@ export default function BlogsPage({ params }: BlogPageProps): JSX.Element {
                   </div>
                   <div className="w-fit h-fit">·</div>
                   <div className="w-fit h-fit read-time text-neutral-700 dark:text-neutral-400">
-                    {readTimeDisText} {/* Display calculated reading time */}
+                    {readTimeDisText} {/* Display reading time */}
                   </div>
                 </div>
                 <div className="title font-bold text-2xl lg:text-5xl text-neutral-800 dark:text-neutral-200">
