@@ -11,14 +11,14 @@ const workDescription =
 export async function generateMetadata(): Promise<Metadata> {
   // Construct metadata object
   return {
-    metadataBase: new URL(siteUrl), // Base URL for metadata
+    metadataBase: new URL(siteUrl), // Base URL for SEO
     title: `Work - ${siteName}`, // Dynamic title for SEO
     description: workDescription, // Description for SEO
     keywords: ["case study", "QA", "SDET", "test automation", "cloud", "engineering"], // Keywords for SEO
     robots: "index, follow", // Instructions for search engine indexing
     openGraph: {
       title: `Work - ${siteName}`, // OpenGraph title
-      description: workDescription, // OpenGraph description
+      description: workDescription, // Description for OpenGraph
       url: `${siteUrl}/work`, // URL for OpenGraph
       images: [metaDataImg.src], // Image for OpenGraph
       type: "article", // OpenGraph type
@@ -29,8 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary", // Twitter card type
       title: `Work - ${siteName}`, // Twitter title
       description: workDescription, // Twitter description
-      images: [metaDataImg.src], // Image for Twitter
-      creator: "@skm_ahmed1", // Twitter handle of the content creator
+      images: [metaDataImg.src], // Twitter image
       site: `${siteUrl}/work`,
     },
   };
