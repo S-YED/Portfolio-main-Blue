@@ -114,14 +114,6 @@ export default function BlogsPage({ params }: BlogPageProps): JSX.Element {
       className: "hover:text-blue-500 dark:hover:text-blue-400", // Email sharing link
     },
     {
-      name: "Twiiter (X)",
-      icon: FaXTwitter,
-      link: `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-        pageURL
-      )}&text=${encodeURIComponent(`Read the blog: "${blogData.title}"`)}`,
-      className: "hover:text-neutral-700 dark:hover:text-neutral-300", // Twitter sharing link
-    },
-    {
       name: "Linkedin",
       icon: FaLinkedinIn,
       link: `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
